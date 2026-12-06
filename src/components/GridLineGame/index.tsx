@@ -44,7 +44,6 @@ const GridLineGame = () =>
 	const [isSwiping, setIsSwiping] = useState(false);
 	const [showTouchHint, setShowTouchHint] = useState(true);
 	const [cellSize, setCellSize] = useState(100);
-	const containerRef = useRef<HTMLDivElement>(null);
 	const [showSetup, setShowSetup] = useState(true);
 	const [tempWidth, setTempWidth] = useState(3);
 	const [tempHeight, setTempHeight] = useState(4);
@@ -291,40 +290,29 @@ const GridLineGame = () =>
 		setShowSetup(true);
 	};
 
-	const calculateCellSize = useCallback(() =>
-	{
-		if (!containerRef.current) return;
-
-		const availableWidth = window.innerWidth - 40;
-		const availableHeight = window.innerHeight - 150; // Space for header and controls
-
-		const targetWidth = availableWidth * 0.95;
-		const targetHeight = availableHeight * 0.95;
-
-		const maxCellWidth = Math.floor(targetWidth / gridWidth);
-		const maxCellHeight = Math.floor(targetHeight / gridHeight);
-
-		// Use the smaller dimension to ensure it fits, with generous sizing
-		const newCellSize = Math.max(60, Math.min(maxCellWidth, maxCellHeight));
-		setCellSize(newCellSize);
-	}, [gridWidth, gridHeight]);
-
-	// Recalculate cell size on mount, window resize, and grid size change
-	useEffect(() =>
-	{
-		calculateCellSize();
-
-		const handleResize = () =>
+	// Size the board to the space its flex container leaves after the title, status, and instructions, and
+	// resize it whenever that space changes. React calls the returned cleanup when the board area unmounts.
+	const observeCanvasContainer = useCallback(
+		(canvasContainer: HTMLDivElement) =>
 		{
-			calculateCellSize();
-		};
+			const resizeObserver = new ResizeObserver(() =>
+			{
+				// The 4px covers the board's 2px border on each side.
+				const maxCellWidth = Math.floor((canvasContainer.clientWidth - 4) / gridWidth);
+				const maxCellHeight = Math.floor((canvasContainer.clientHeight - 4) / gridHeight);
 
-		window.addEventListener("resize", handleResize);
-		return () =>
-		{
-			window.removeEventListener("resize", handleResize);
-		};
-	}, [calculateCellSize]);
+				// Use the smaller dimension so the whole board fits. Moves come from swipes and arrow keys, not taps
+				// on cells, so small cells on a 10-wide grid on a phone stay playable.
+				setCellSize(Math.max(1, Math.min(maxCellWidth, maxCellHeight)));
+			});
+			resizeObserver.observe(canvasContainer);
+			return () =>
+			{
+				resizeObserver.disconnect();
+			};
+		},
+		[gridWidth, gridHeight],
+	);
 
 	// Hide touch hint after first move
 	useEffect(() =>
@@ -431,7 +419,7 @@ const GridLineGame = () =>
 	};
 
 	return (
-		<div className={styles.container} ref={containerRef}>
+		<div className={styles.container}>
 			<div className={styles.gameWrapper}>
 				<Heading as="h1" className={styles.title}>
 					Grid Line Game
@@ -551,7 +539,7 @@ const GridLineGame = () =>
 						</div>
 
 						{/* Game Grid */}
-						<div className={styles.canvasContainer}>
+						<div className={styles.canvasContainer} ref={observeCanvasContainer}>
 							<div className={styles.canvasWrapper}>
 								{showTouchHint && gameStatus === "playing" && (
 									<div className={styles.loadingOverlay}>

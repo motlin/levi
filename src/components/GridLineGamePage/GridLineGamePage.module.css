@@ -1,0 +1,7 @@
+.page
+{
+	display: flex;
+	flex-direction: column;
+	min-height: calc(100vh - var(--ifm-navbar-height));
+	min-height: calc(100dvh - var(--ifm-navbar-height));
+}
