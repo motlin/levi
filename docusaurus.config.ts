@@ -12,9 +12,6 @@ const config: Config =
 	url: "https://levi.motlin.com",
 	baseUrl: "/",
 
-	organizationName: "motlin",
-	projectName: "levi",
-	deploymentBranch: "gh-pages",
 	trailingSlash: false,
 
 	onBrokenLinks: "throw",
