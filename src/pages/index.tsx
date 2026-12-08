@@ -80,7 +80,7 @@ const games: PageItem[] = [
 export default function Home()
 {
 	return (
-		<Layout title="Levi's Games" description="Games Levi made with his dad">
+		<Layout title="Levi's Games" description="Games Levi made">
 			<main className="container margin-vert--lg">
 				<Heading as="h1">🎮 Levi's Games</Heading>
 
