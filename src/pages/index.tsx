@@ -69,6 +69,13 @@ const games: PageItem[] = [
 		previewUrl: "https://rgb.motlin.com/og.jpg",
 	},
 	{
+		title: "Frogs",
+		description: "Hop, lick and croak across an endless misty pond with up to four frogs, together or in Versus",
+		link: "https://frogs.motlin.com/",
+		iconUrl: "/img/frogs-favicon.svg",
+		previewUrl: "https://frogs.motlin.com/og.jpg",
+	},
+	{
 		title: "Grid Lines",
 		description: "A puzzle game where you draw lines through all connections on a grid",
 		link: "/grid-lines",
