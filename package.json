@@ -36,7 +36,7 @@
 		"@types/react": "19.3.4",
 		"fallow": "^3.58.0",
 		"markdownlint-cli2": "^0.24.2",
-		"typescript": "~7.0.2",
+		"typescript": "~7.1.2",
 		"vite": "catalog:",
 		"vite-plus": "catalog:",
 		"wrangler": "^4.175.0"
